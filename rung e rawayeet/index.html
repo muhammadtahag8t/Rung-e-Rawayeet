@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rung-e-Rewayaat combines traditional Pakistani heritage silhouettes with contemporary luxury fashion. Shop luxury festive Kurtas, Shalwar Kameez, Anarkali gowns, and modern fusion blazers.">
+  <meta name="keywords" content="Rung-e-Rewayaat, luxury fashion Pakistan, traditional wear, Shalwar Kameez, Anarkali, Kurta, Pakistani clothing brand">
+  <meta name="author" content="Rung-e-Rewayaat Atelier">
+  
+  <title>Rung-e-Rewayaat | Traditional Aesthetics Meets Modern Luxury</title>
+  
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="./styles.css">
+  <!-- Layout-specific CSS overrides -->
+  <style>
+    /* promo bar */
+    .promo-bar {
+      background-color: var(--primary-maroon);
+      color: var(--royal-gold-light);
+      padding: 10px 0;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-weight: 500;
+    }
+    
+    /* main header */
+    .main-header {
+      background-color: var(--ivory-white);
+      border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition-smooth);
+    }
+    
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 15px 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .desktop-nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-link {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      padding: 5px 0;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--primary-maroon);
+      transition: var(--transition-fast);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* dropdown menu */
+    .dropdown {
+      position: relative;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--white);
+      border: 1px solid rgba(197, 168, 128, 0.2);
+      box-shadow: var(--shadow-premium);
+      min-width: 220px;
+      display: none;
+      flex-direction: column;
+      padding: 10px 0;
+      z-index: 1001;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dark);
+      transition: var(--transition-fast);
+    }
+
+    .dropdown-item:hover {
+      background-color: var(--ivory-beige);
+      color: var(--primary-maroon);
+      padding-left: 25px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary-maroon);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    }
+
+    body.dark-mode .brand-logo {
+      color: var(--royal-gold);
+    }
+
+    .utility-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      color: var(--primary-maroon);
+      transform: translateY(-2px);
+    }
+
+    body.dark-mode .icon-btn:hover {
+      color: var(--royal-gold);
+    }
+
+    .icon-btn .badge {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background-color: var(--royal-gold);
+      color: var(--luxury-black);
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .icon-btn .badge.badge-maroon {
+      background-color: var(--primary-maroon);
+      color: var(--white);
+    }
+
+    body.dark-mode .icon-btn .badge.badge-maroon {
+      background-color: var(--royal-gold);
+      color: var(--luxury-black);
+    }
+
+    .user-status-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--success);
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      display: none;
+    }
+    
+    .user-status-dot.logged-in {
+      display: block;
+    }
+
+    .mobile-menu-trigger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+    }
+
+    .mobile-menu-trigger .bar {
+      width: 25px;
+      height: 2px;
+      background-color: var(--text-dark);
+      transition: var(--transition-fast);
+    }
+
+    /* Mobile Menu Drawer */
+    .mobile-sidebar {
+      position: fixed;
+      top: 0;
+      left: -300px;
+      width: 300px;
+      height: 100%;
+      background-color: var(--white);
+      box-shadow: 5px 0 25px rgba(0,0,0,0.15);
+      z-index: 2000;
+      transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-sidebar.open {
+      left: 0;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      padding-bottom: 15px;
+    }
+
+    .sidebar-title {
+      font-family: var(--font-serif);
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .close-sidebar-btn {
+      font-size: 1.8rem;
+      color: var(--text-dark);
+    }
+
+    .sidebar-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sidebar-links a {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: 500;
+    }
+
+    .mobile-sidebar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.4);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    .mobile-sidebar-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Search overlay */
+    .search-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(var(--luxury-black-rgb), 0.95);
+      z-index: 3000;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .search-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .close-search-btn {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      color: var(--royal-gold);
+      font-size: 3rem;
+    }
+
+    .search-container {
+      width: 90%;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .search-title {
+      font-size: 2.2rem;
+      color: var(--royal-gold-light);
+      margin-bottom: 30px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      border-bottom: 2px solid var(--royal-gold);
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-wrapper input {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    .search-input-wrapper input:focus {
+      outline: none;
+    }
+
+    .search-submit-btn {
+      color: var(--royal-gold);
+      font-size: 1.5rem;
+    }
+
+    .search-suggestions {
+      margin-top: 25px;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .suggestion-tag {
+      color: var(--white);
+      text-decoration: underline;
+      transition: var(--transition-fast);
+    }
+
+    .suggestion-tag:hover {
+      color: var(--royal-gold);
+    }
+
+    /* Cart drawer wrapper */
+    .cart-drawer-wrapper {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 450px;
+      height: 100%;
+      background-color: var(--white);
+      box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+      z-index: 2500;
+      transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .cart-drawer-wrapper.open {
+      right: 0;
+    }
+
+    @media (max-width: 480px) {
+      .cart-drawer-wrapper {
+        width: 100%;
+        right: -100%;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-menu-trigger {
+        display: flex;
+      }
+      .header-container {
+        padding: 10px 4%;
+      }
+    }
+  </style>
+
+  <!-- Component & Page Layout CSS (Hero slider, Products grid, Detail zooms, Admin panels) -->
+  <link rel="stylesheet" href="./styles_modules.css" id="modules-css-tag">
+</head>
+<body>
+
+  <!-- Premium Loader Screen Overlay -->
+  <div id="loading-screen">
+    <div class="loader-logo">Rung-e-Rewayaat</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- Header View -->
+  <div id="navbar-view"></div>
+
+  <!-- Main Dynamic Routings Content -->
+  <main id="main-content-view"></main>
+
+  <!-- Shopping Cart Slide-over Panel -->
+  <div id="cart-drawer-view" class="cart-drawer-wrapper">
+    <div id="cart-drawer-panel" style="height: 100%;"></div>
+  </div>
+
+  <!-- Footer View -->
+  <div id="footer-view"></div>
+
+  <!-- Floating WhatsApp Helpline Widget -->
+  <a href="https://wa.me/923001234567?text=As%20Salam%20Alaykum%20Rung-e-Rewayaat,%20I'd%20like%20to%20inquire%20about%20your%20luxury%20collections." 
+     class="whatsapp-btn hover-target" 
+     target="_blank" 
+     rel="noopener noreferrer" 
+     title="Chat with Stitching Concierge">
+    <span>&#128172;</span>
+  </a>
+
+  <!-- SPA Application Bundle Bootstrapper -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
